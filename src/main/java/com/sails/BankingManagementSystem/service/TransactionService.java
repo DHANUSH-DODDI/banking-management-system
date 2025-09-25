@@ -4,6 +4,7 @@ import com.sails.BankingManagementSystem.dto.TransactionRequestDTO;
 import com.sails.BankingManagementSystem.dto.TransactionResponseDTO;
 import com.sails.BankingManagementSystem.entity.Account;
 import com.sails.BankingManagementSystem.entity.Transaction;
+import com.sails.BankingManagementSystem.enums.TransactionType;
 import com.sails.BankingManagementSystem.exception.InsufficientBalanceException;
 import com.sails.BankingManagementSystem.mapper.TransactionMapper;
 import com.sails.BankingManagementSystem.repository.AccountRepository;
@@ -35,7 +36,7 @@ public class TransactionService {
         accountRepository.save(account);
 
         Transaction transaction = Transaction.builder()
-                .type("DEPOSIT")
+                .type(TransactionType.valueOf("DEPOSIT"))
                 .amount(amount)
                 .OriginalBalance(originalBalance)
                 .status("SUCCESS")
@@ -60,7 +61,7 @@ public class TransactionService {
         accountRepository.save(account);
 
         Transaction transaction = Transaction.builder()
-                .type("WITHDRAW")
+                .type(TransactionType.valueOf("WITHDRAW"))
                 .amount(amount)
                 .OriginalBalance(originalBalance)
                 .status("SUCCESS")
@@ -89,7 +90,7 @@ public class TransactionService {
         accountRepository.save(fromAccount);
 
         Transaction debitTransaction = Transaction.builder()
-                .type("DEBIT")
+                .type(TransactionType.valueOf("DEBIT"))
                 .amount(amount)
                 .OriginalBalance(originalFromBalance)
                 .status("SUCCESS")
@@ -104,7 +105,7 @@ public class TransactionService {
         accountRepository.save(toAccount);
 
         Transaction creditTransaction = Transaction.builder()
-                .type("CREDIT")
+                .type(TransactionType.valueOf("CREDIT"))
                 .amount(amount)
                 .OriginalBalance(originalToBalance)
                 .status("SUCCESS")

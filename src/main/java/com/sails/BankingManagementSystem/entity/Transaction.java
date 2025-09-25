@@ -2,6 +2,7 @@ package com.sails.BankingManagementSystem.entity;
 
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.sails.BankingManagementSystem.enums.TransactionType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,7 +22,9 @@ public class Transaction {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long transactionId;
-    private String type; // DEPOSIT, WITHDRAW, TRANSFER
+
+    @Enumerated(EnumType.STRING)
+    private TransactionType type; // DEPOSIT, WITHDRAW, TRANSFER
     private Long amount;
     private LocalDateTime transactionDate;
     private String status;

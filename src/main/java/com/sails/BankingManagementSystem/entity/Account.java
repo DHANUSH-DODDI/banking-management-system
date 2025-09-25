@@ -2,6 +2,8 @@ package com.sails.BankingManagementSystem.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.sails.BankingManagementSystem.enums.AccountStatus;
+import com.sails.BankingManagementSystem.enums.AccountType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,8 +25,12 @@ public class Account {
     private Long accountId;
     private long accountNumber;
     private Long balance;
-    private String account_type;
-    private String account_status;
+
+    @Enumerated(EnumType.STRING)
+    private AccountType account_type;
+
+    @Enumerated(EnumType.STRING)
+    private AccountStatus account_status;
     private LocalDate createdAt;
 
     @ManyToOne

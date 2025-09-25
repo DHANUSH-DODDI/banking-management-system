@@ -8,12 +8,12 @@ public class TransactionMapper {
     public static TransactionResponseDTO toResponseDTO(Transaction transaction) {
         TransactionResponseDTO dto = new TransactionResponseDTO();
         dto.setTransactionId(transaction.getTransactionId());
-        dto.setType(transaction.getType());
+        dto.setType(String.valueOf(transaction.getType()));
         dto.setAmount(transaction.getAmount());
-        dto.setTransactionDate(transaction.getTransactionDate());
         dto.setStatus(transaction.getStatus());
         dto.setOriginalBalance(transaction.getOriginalBalance());
-        dto.setAccountId(transaction.getAccount().getAccountId());
+        dto.setTransactionDate(transaction.getTransactionDate());
+        dto.setAccountId(transaction.getAccount() != null ? transaction.getAccount().getAccountId() : null);
         return dto;
     }
 }

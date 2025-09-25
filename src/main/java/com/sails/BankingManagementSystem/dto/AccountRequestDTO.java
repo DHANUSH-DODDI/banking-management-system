@@ -1,5 +1,7 @@
 package com.sails.BankingManagementSystem.dto;
 
+import com.sails.BankingManagementSystem.enums.AccountStatus;
+import com.sails.BankingManagementSystem.enums.AccountType;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,10 +14,10 @@ public class AccountRequestDTO {
     private Long customerId; // link account to a customer
 
     @NotBlank(message = "Account type is required")
-    private String accountType; // e.g., Savings, Current
+    private AccountType accountType; // e.g., Savings, Current
 
     @Min(value = 0, message = "Balance must be >= 0")
     private Long balance; // starting balance
 
-    private String accountStatus; // optional, default = "Active"
+    private AccountStatus accountStatus; // optional, default = "Active"
 }
